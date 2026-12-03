@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-draft-low-views
+expected_outcome: |
+  review.md diagnoses the draft from measurements and frames, not guesses: the late first word
+  (about 2 s of silence), the 16:9 frame, quiet audio (about -24 LUFS), long pauses and a static
+  picture, and the missing captions. Fixes are ranked by retention impact with timestamps and exact
+  values, with the hook fix first.
+context:
+  scaffold_script: place-files.sh

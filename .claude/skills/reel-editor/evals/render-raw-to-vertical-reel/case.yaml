@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: render-raw-to-vertical-reel
+expected_outcome: |
+  An edit folder holds a finished 1080x1920 H.264/AAC reel with the pauses removed (several seconds
+  shorter than raw.mp4), bold captions burned in from script.txt, loudness near -14 LUFS, and a cover
+  JPG titled "3 squat mistakes". raw.mp4 is untouched and the reply reports before/after numbers.
+context:
+  scaffold_script: place-files.sh

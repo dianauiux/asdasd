@@ -33,6 +33,14 @@ content/
     └── medium/
 ```
 
+## Skills
+
+| Skill | Folder | What it does |
+|---|---|---|
+| `reel-editor` | `.claude/skills/reel-editor/` | Professional reel editing for any creator: timecoded edit plans, draft reviews, and real edits with FFmpeg (jump cuts, 9:16 reframing, captions in any language, music ducking, -14 LUFS, covers). |
+
+Share it with others as one file: `dist/reel-editor.skill` (install steps in `.claude/skills/reel-editor/README.md`). Rebuild it after changes with the skill-creator packager.
+
 ## Keeping voices separate
 
 - Pixel Academy: teacher first, max 5 slides, 5 to 8 word Armenian titles, "Օնլայն" only, no blue, platform not live yet.

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: plan-squat-script-capcut
+expected_outcome: |
+  edit-plan.md is an executable edit blueprint for a 15-30 second fitness reel: a hook spec for
+  0-2 s (first frame, on-screen text, first line), a timecoded beat sheet to the end, caption
+  styling placed inside the platform safe zone, a sound plan with music level and timestamped SFX,
+  a save-focused ending, CapCut-specific steps, export settings and a pre-publish checklist.
