@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel-երի հաբ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Armenian:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for one creator, warm and quick to scan
+   IDEA a shoot board on the studio wall: a ranked queue pinned on beige, the full script sheet behind each card
+   PICTURE the shoot queue itself, big rank numbers and progress, opens the working sheet on click
+   COLOUR Dee Design: cream #FFF8EF ground, beige #DFC199 band, orange #E84E1B accent, charcoal ink; night is the same at dusk
+   TYPE Manrope for Latin, Noto Sans Armenian for Armenian, 800 titles, 400 body
+   LAYOUT laptop: header, beige queue band with the first card double width, grid of all reels; phone: one column, queue first */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EF,#141210);
+--band:light-dark(#DFC199,#2A231C);
+--card:light-dark(#FFFDF9,#1E1A16);
+--ink:light-dark(#1F1C19,#F3ECE2);
+--mut:light-dark(#6B6157,#B9AD9E);
+--line:light-dark(#E7DACA,#3A3129);
+--acc:light-dark(#E84E1B,#F06A35);
+--accs:#C8410F;
+--tint:light-dark(#FBE3D6,#3B2418);
+--soft:light-dark(#F1E4D2,#2A231C);
+--f:"Manrope","Noto Sans Armenian",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hide{display:none!important}
+.nw{white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+.top{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between;padding-bottom:28px}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:700;font-size:14px}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800}
+.who small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.sub{color:var(--mut);margin-top:10px;max-width:56ch}
+.tools{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.theme{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.theme button{border:0;background:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;min-height:36px}
+.theme button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.save{font-size:13px;color:var(--mut)}
+.qband{background:var(--band)}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:20px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:800}
+.qhead p{color:light-dark(#4A4036,#B9AD9E);font-size:15px}
+.q{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.qc{background:var(--card);border-radius:18px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.rank{font-size:56px;font-weight:800;line-height:.9;color:var(--acc);font-variant-numeric:tabular-nums;grid-row:span 3}
+.qc h3{font-size:20px;font-weight:800}
+.qc h3 a{color:inherit;text-decoration:none}
+.qc h3 a:hover{text-decoration:underline}
+.hk{color:var(--mut);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px;font-size:14px}
+.nx{grid-column:1/-1;margin-top:10px;font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px}
+.nx b{font-weight:700}
+.act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.now{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+@media(min-width:900px){.q.many>li:first-child{grid-column:span 2}.q.many>li:first-child h3{font-size:26px}.q.many>li:first-child .rank{font-size:84px}}
+.empty{background:var(--card);border-radius:18px;padding:28px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.pri{background:var(--accs);color:#fff}
+.pri:hover{background:#A9360B}
+.sec{background:var(--soft);color:var(--ink)}
+.sec:hover{background:var(--line)}
+.ico{width:44px;padding:0}
+.ico svg,.btn svg{width:18px;height:18px}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st0{background:var(--soft);color:var(--mut)}
+.st1{background:light-dark(#F3E6CF,#3A3024);color:light-dark(#6E4C12,#E9CF9F)}
+.st2{background:var(--tint);color:light-dark(#9A3410,#F7A27E)}
+.st3{background:light-dark(#E4E0DA,#33302C);color:var(--ink)}
+.st4{background:var(--ink);color:var(--bg)}
+.bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;flex:1 1 80px;min-width:60px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.pc{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.srch{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;width:min(100%,260px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fchip{border:0;background:var(--soft);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.fchip span{color:var(--mut);margin-left:6px;font-variant-numeric:tabular-nums}
+.fchip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fchip[aria-pressed=true] span{color:inherit;opacity:.7}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.rc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease}
+.rc:hover{transform:translateY(-2px)}
+.rc h3{font-size:18px;font-weight:800}
+.rc h3 a{color:inherit;text-decoration:none}
+.rc h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.rc .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rc .pl{font-size:13px;color:var(--mut)}
+.star{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;border:0;background:var(--soft);border-radius:999px;min-height:36px;padding:0 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.star svg{width:16px;height:16px}
+.star.on{background:var(--ink);color:var(--bg)}
+.star.on svg{color:var(--acc)}
+.add{display:grid;gap:12px;grid-template-columns:minmax(0,2fr) minmax(0,2fr) auto;align-items:end;background:var(--soft);border-radius:18px;padding:20px;margin-top:28px}
+.add h3{grid-column:1/-1;font-size:20px;font-weight:800}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.fld{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:16px}
+textarea.fld{resize:vertical}
+.foot{color:var(--mut);font-size:13px;padding-top:0}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700;text-decoration:none;min-height:44px}
+.back svg{width:18px;height:18px}
+.rtop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{border:0;background:var(--soft);color:var(--mut);border-radius:10px;min-height:40px;padding:0 12px;font-size:14px;font-weight:700;cursor:pointer}
+.steps button.done{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink)}
+.steps button.cur{background:var(--accs);color:#fff}
+.rmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rmeta .chip{background:var(--card);color:var(--ink);font-weight:600}
+.rh2{font-size:clamp(28px,4.4vw,46px);font-weight:800;max-width:22ch}
+.prow{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:640px}
+.hooks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:14px}
+.hopt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font-weight:400;margin:0}
+.hopt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accs);flex:none}
+.hopt.sel{border-color:var(--ink)}
+.rec{display:inline-block;font-size:12px;font-weight:700;color:var(--accs);margin-bottom:4px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.sec-h h3{font-size:22px;font-weight:800}
+.cols{display:grid;gap:28px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+.beats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.beat{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.bt{font-size:20px;font-weight:800;white-space:nowrap;grid-row:span 3;font-variant-numeric:tabular-nums}
+.scr{justify-self:start;background:var(--tint);border-radius:8px;padding:2px 10px;font-weight:700;font-size:15px}
+.shot{font-size:14px;color:var(--mut)}
+.vo{font-size:17px}
+.side{position:sticky;top:16px;display:grid;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-weight:400;font-size:15px;cursor:pointer;margin:0}
+.ck:first-of-type{border-top:0}
+.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accs);flex:none}
+.ck.on span{color:var(--mut);text-decoration:line-through}
+.pr{display:grid;gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pcard .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.to{font-size:13px;font-weight:800}
+.to.gpt{color:light-dark(#0F6B4F,#7FD8B6)}
+.to.cl{color:var(--accs)}
+:root[data-theme=dark] .to.cl{color:var(--acc)}
+.ptxt{white-space:pre-wrap;font-size:15px;color:var(--mut);overflow-wrap:anywhere}
+.cap{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px;overflow-wrap:anywhere}
+.cols2{display:grid;gap:28px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.gen{display:none}
+.has-ai .gen{display:inline-flex}
+.msg{font-size:14px;color:var(--mut);margin-top:8px}
+.del{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:minmax(0,1fr)}.side{position:static}.add{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tools{align-items:flex-start}.top{align-items:flex-start}.beat{grid-template-columns:minmax(0,1fr)}.bt{grid-row:auto;font-size:17px}.rank{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.rc,.toast{transition:none}.rc:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="vHub">
+  <header class="band"><div class="in top">
+    <div>
+      <div class="who"><span class="ava" aria-hidden="true">D</span><span>@dee_uxuidesign<small>Design &amp; More</small></span></div>
+      <h1>Reel-երի հաբ</h1>
+      <p class="sub">Ընտրիր, թե որն ես նկարում առաջինը, սեղմիր ու սկսիր։ Սցենարը, կադրերը ու մոնտաժի պլանը արդեն ներսում են։</p>
+    </div>
+    <div class="tools">
+      <div class="theme" role="radiogroup" aria-label="Թեմա">
+        <button type="button" role="radio" data-th="light" aria-checked="false">Լույս</button>
+        <button type="button" role="radio" data-th="dark" aria-checked="false">Մութ</button>
+        <button type="button" role="radio" data-th="system" aria-checked="true">Ավտո</button>
+      </div>
+      <span class="save" id="saveSt" aria-live="polite">Պահված է այս բրաուզերում</span>
+    </div>
+  </div></header>
+
+  <section class="band qband" aria-labelledby="qT"><div class="in">
+    <div class="qhead"><h2 id="qT">Առաջինը նկարում եմ</h2><p>Հերթականությունը փոխիր սլաքներով</p></div>
+    <ol class="q" id="queue"></ol>
+  </div></section>
+
+  <section class="band" aria-labelledby="aT"><div class="in">
+    <div class="lhead"><h2 id="aT">Բոլոր reel-երը</h2><input id="search" class="srch" type="search" placeholder="Որոնել" aria-label="Որոնել reel-երում"></div>
+    <div class="chips" id="chips" role="group" aria-label="Ֆիլտր ըստ փուլի"></div>
+    <div class="grid" id="grid"></div>
+    <form class="add" id="addForm">
+      <h3>Նոր գաղափար</h3>
+      <div><label for="nTitle">Reel-ի գաղափարը</label><input id="nTitle" class="fld" required maxlength="140" placeholder="Օրինակ՝ 3 AI գործիք, որ օգտագործում եմ ամեն օր"></div>
+      <div><label for="nNote">Մանրամասներ, ոչ պարտադիր</label><input id="nNote" class="fld" maxlength="400" placeholder="Ինչ ցույց տալ, ում համար է"></div>
+      <button class="btn pri" type="submit">Ավելացնել</button>
+    </form>
+  </div></section>
+  <p class="band foot"><span class="in" style="display:block">Հաբը պահում է հերթը, փուլերը ու նշումներդ։ Սցենարները գրված են քո ձայնով, նկարելուց առաջ մի անգամ կարդա ու հարմարեցրու։</span></p>
+</div>
+
+<main id="vReel" class="hide"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const STAGES=["Գաղափար","Սցենար","Նկարահանում","Մոնտաժ","Հրապարակված"];
+const B=(t,screen,shot,vo)=>[t,screen,shot,vo];
+const REELS=[
+{id:"ai-workflow",title:"Ինչպես եմ հեշտացնում content-ը ChatGPT-ով ու Claude-ով",pillar:"AI դիզայներների համար",goal:"Վստահություն ու reach",len:"38-42 վ",
+hooks:["Ես այլևս չեմ մտածում՝ ինչ reel նկարեմ։ Սեղմում եմ ու սկսում եմ։","ChatGPT-ն ու Claude-ը իմ content թիմն են։ Ահա ով ինչ է անում։","Գաղափար, սցենար, մոնտաժ։ Երեքն էլ AI-ին եմ տվել, բացի մեկ բանից։"],
+beats:[
+B("0-2 վ","Սեղմում եմ ու սկսում եմ","Screen record. Կուրսորը սեղմում է հաբի առաջին քարտին","Ես այլևս չեմ մտածում՝ ինչ reel նկարեմ։ Սեղմում եմ ու սկսում եմ։"),
+B("2-7 վ","Գաղափար, սցենար, մոնտաժ","Talking head, դեմքով","Content-ի ամենածանր մասը նկարելը չի։ Գաղափարն է, սցենարը ու մոնտաժը։ Ես դրանք բաժանեցի երկու AI-ի միջև։"),
+B("7-13 վ","ChatGPT: 20 գաղափար","Screen record. ChatGPT-ն գրում է գաղափարների ցուցակը","ChatGPT-ին տալիս եմ թեման, ու նա 20 գաղափար է հանում։ Արագ ու առանց ֆիլտրի։"),
+B("13-20 վ","Claude: ընտրում է ու գրում","Screen record. Claude-ը գրում է սցենարը","Ցուցակը տանում եմ Claude-ի մոտ։ Նա ընտրում է ուժեղները ու գրում սցենարը իմ ձայնով՝ hook, տեքստ, կադրեր։"),
+B("20-26 վ","Մոնտաժի պլան ու cover","Split screen. Ձախում Claude-ի մոնտաժի աղյուսակը, աջում ChatGPT-ի cover-ը","Claude-ը գրում է նաև մոնտաժի պլանը՝ որ վայրկյանին կտրել, ինչ տեքստ դնել։ ChatGPT-ն նկարում է cover-ը։"),
+B("26-34 վ","Իմ reel-երի հաբը","Screen record. Հաբում աստղով նշում եմ reel-ը, սեղմում, բացվում է checklist-ը","Իսկ Claude-ը ինձ համար հաբ սարքեց։ Բոլոր reel-երը մի տեղում են։ Նշում եմ՝ որն եմ առաջինը նկարում, սեղմում եմ, ու սցենարը, կադրերը, մոնտաժը պատրաստ են։"),
+B("34-38 վ","Ընտրությունը իմն է","Talking head, ավելի մոտ կադր","AI-ը արագացնում է։ Բայց վերջնական ընտրությունը միշտ իմն է։"),
+B("38-42 վ","Ո՞ր մասն ես հետաձգում","Talking head, հարցը էկրանին","Իսկ դու ո՞ր մասն ես ամենաշատը հետաձգում՝ գաղափարը, սցենարը, թե մոնտաժը։ Գրիր comment-ում։")],
+shots:["Talking head. Պատուհանի լույս, 9:16, աչքերի մակարդակով","Screen record. Հաբում կուրսորը սեղմում է առաջին քարտին","Screen record. ChatGPT-ն գրում է 20 գաղափար","Screen record. Claude-ը գրում է սցենարը","Screen record. Claude-ի մոնտաժի աղյուսակը ու ChatGPT-ի cover-ը","Screen record. Աստղ, սեղմում, checklist-ը հաբում","Talking head. Վերջի մոտ կադրը ու հարցը"],
+edit:["Talking head-ից կտրել դադարներն ու շնչառությունները","Hook-ի տեքստը էկրանին հենց առաջին կադրից","Screen record-ները zoom անել 115%, կուրսորի շուրջ","Կադրը փոխել ամեն 2-3 վայրկյանը մեկ","Հայերեն ենթագրեր, Noto Sans Armenian, սպիտակ տեքստ մուգ ֆոնի վրա","Երաժշտությունը ցածր, շեշտը 26-րդ վայրկյանին, երբ բացվում է հաբը","Cover. նարնջագույն ֆոն, խոշոր տեքստ «Իմ AI content թիմը»","Export 1080×1920, 30fps"],
+prompts:[
+{to:"ChatGPT",label:"20 գաղափար",text:"Ես UX/UI դիզայներ եմ։ Իմ Instagram-ի լսարանը դիզայներներ ու founder-ներ են։ Տուր 20 reel-ի գաղափար այս թեմայով, յուրաքանչյուրի համար մեկ տող hook։\n\nԹեման՝ ինչպես է AI-ը օգնում դիզայներին ամեն օր։"},
+{to:"Claude",label:"Ընտրել ու գրել սցենարը",text:"Սա ChatGPT-ի տված 20 reel-ի գաղափարն է։ Ընտրիր 3 ամենաուժեղը իմ լսարանի համար (դիզայներներ ու founder-ներ) ու մեկ տողով բացատրիր՝ ինչու։ Հետո առաջինի համար գրիր 35-40 վայրկյանանոց reel-ի սցենար հայերենով, իմ ձայնով. առաջին դեմք, պարզ, ջերմ, առանց կլիշեների։ Ձևաչափ՝ վայրկյան, էկրանի տեքստ, ինչ է երևում կադրում, ինչ եմ ասում։ Վերջում հարց comment-ի համար։\n\nԳաղափարները՝ "},
+{to:"Claude",label:"Մոնտաժի պլան",text:"Այս սցենարի համար գրիր մոնտաժի պլան աղյուսակով՝ վայրկյան, կադր, էկրանի տեքստ, անցում, երաժշտության շեշտ։ Նշիր, թե որտեղ կտրել դադարները ու ինչ zoom անել screen record-ներում։\n\nՍցենարը՝ "},
+{to:"ChatGPT",label:"Cover",text:"Ստեղծիր Instagram reel-ի cover 1080×1920 չափսով։ Նարնջագույն ֆոն, բեժ ու սպիտակ դետալներ, մեջտեղում խոշոր տեքստ «Իմ AI content թիմը»։ Մաքուր, flat, առանց եզրագծերի ու լուսարձակումների։"}],
+caption:"Ես այլևս չեմ մտածում՝ ինչ reel նկարեմ։\n\nՄեկ reel-ը երեք մասից է՝ գաղափար, սցենար, մոնտաժ։ Աշխատանքը բաժանել եմ երկու AI-ի միջև.\n\nChatGPT-ն տալիս է շատ գաղափարներ ու նկարում է cover-ը։\nClaude-ը ընտրում է ուժեղները, գրում է սցենարը իմ ձայնով ու մոնտաժի պլանը։\n\nԲոլոր reel-երը մի հաբում են, որը Claude-ը սարքեց։ Նշում եմ առաջինը, սեղմում եմ ու սկսում։\n\nՎերջնական ընտրությունը միշտ իմն է։ AI-ը պարզապես հանում է դատարկ էջի վախը։\n\nԴու ո՞ր մասն ես ամենաշատը հետաձգում՝ գաղափարը, սցենարը, թե մոնտաժը։\nSave արա, որ prompt-ները ձեռքի տակ լինեն։\n\n#uxuidesign #aifordesigners #claude #chatgpt #contentcreator"},
+
+{id:"ai-court",title:"AI-ների դատարան: Claude-ը ստուգում է ChatGPT-ին",pillar:"AI դիզայներների համար",goal:"Reach ու save-եր",len:"33-37 վ",
+hooks:["Երբեք մի վստահիր մեկ AI-ի։ Ահա թե ինչպես եմ երկուսին իրար դեմ հանում։","Ես ChatGPT-ի պատասխանները ստուգում եմ Claude-ով։ Ահա ինչու։","Մեկ AI-ը պատասխանում է, մյուսը՝ դատում։"],
+beats:[
+B("0-2 վ","Մի վստահիր մեկ AI-ի","Talking head, խոշոր պլան","Երբեք մի վստահիր մեկ AI-ի։ Ահա թե ինչպես եմ երկուսին իրար դեմ հանում։"),
+B("2-8 վ","Նույն հարցը","Screen record. Հարցը ChatGPT-ին ու պատասխանը","Կարևոր հարցը նախ տալիս եմ ChatGPT-ին։ Պատասխանը լավ է թվում։"),
+B("8-15 վ","Claude-ը ստուգում է","Screen record. Պատասխանը տեղադրում եմ Claude-ի մեջ","Հետո այդ պատասխանը տանում եմ Claude-ի մոտ ու գրում՝ գտիր սխալները ու ինչը բաց է թողել։"),
+B("15-22 վ","Ահա ինչ գտավ","Screen record, zoom գտած կետերի վրա","Ու հենց այստեղ երևում է՝ ինչն էր սխալ կամ կիսատ։"),
+B("22-28 վ","Ինչու է աշխատում","Talking head","Տարբեր մոդելներ տարբեր սխալներ են անում։ Երբ մեկը ստուգում է մյուսին, սխալները դուրս են գալիս։"),
+B("28-33 վ","Փող, պայմանագիր, առողջություն","Talking head, բառերը էկրանին","Ես սա անում եմ ամեն անգամ, երբ հարցը կարևոր է։ Փող, պայմանագիր, առողջություն։"),
+B("33-37 վ","Դու ո՞րին ես վստահում","Talking head","Իսկ դու ո՞ր AI-ին ես ավելի շատ վստահում։ Գրիր comment-ում։")],
+shots:["Talking head. Hook ու բացատրություն","Screen record. Հարցը ChatGPT-ում ու պատասխանը","Screen record. Պատասխանը Claude-ի մեջ ու ստուգման prompt-ը","Screen record. Claude-ի գտած սխալները, դանդաղ scroll","Talking head. Վերջի հարցը"],
+edit:["Split screen. ձախում ChatGPT, աջում Claude","Գտած սխալները ընդգծել բեժ մարկերով","Hook-ը էկրանին 0-2 վայրկյան","Կտրել դադարները, տեմպը արագ","Հայերեն ենթագրեր","Cover. «Մի վստահիր մեկ AI-ի»"],
+prompts:[
+{to:"ChatGPT",label:"Հարցը",text:"Պատասխանիր մանրամասն ու քայլ առ քայլ։\n\nՀարցը՝ "},
+{to:"Claude",label:"Ստուգում",text:"Սա ChatGPT-ի պատասխանն է։ Գտիր սխալները, նշիր ինչ է բաց թողել, ու տուր ավելի լավ վերջնական տարբերակը։ Եթե ինչ-որ բանում վստահ չես, ասա։\n\nՊատասխանը՝ "}],
+caption:"Երբեք մի վստահիր մեկ AI-ի։\n\nԿարևոր հարցը տալիս եմ ChatGPT-ին, հետո պատասխանը տանում եմ Claude-ի մոտ ու խնդրում գտնել սխալները։ Տարբեր մոդելներ տարբեր տեղերում են սխալվում, ու երբ մեկը մյուսին ստուգում է, սխալները երևում են։\n\nPrompt-ը, որ օգտագործում եմ.\n«Սա ChatGPT-ի պատասխանն է։ Գտիր սխալները, նշիր ինչ է բաց թողել, ու տուր ավելի լավ վերջնական տարբերակը։»\n\nՈ՞ր AI-ին ես ավելի շատ վստահում։\nSave արա, որ հաջորդ կարևոր հարցից առաջ prompt-ը ձեռքի տակ լինի։"},
+
+{id:"memory-move",title:"ChatGPT-ի հիշողությունը տեղափոխիր Claude",pillar:"AI դիզայներների համար",goal:"Save-եր ու share-եր",len:"30-34 վ",
+hooks:["Claude-ը ինձ ճանաչում էր առաջին րոպեից։ Ահա տրյուկը։","Մի սկսիր նոր AI-ի հետ զրոյից։","Մեկ prompt, ու ChatGPT-ի հիշողությունը Claude-ի մոտ է։"],
+beats:[
+B("0-2 վ","Ճանաչում էր առաջին րոպեից","Talking head","Claude-ը ինձ ճանաչում էր առաջին րոպեից։ Ահա տրյուկը։"),
+B("2-8 վ","Ամեն ինչ նորից բացատրել","Talking head, թեթև հոգնած դեմք","Նոր AI-ի հետ ամենաձանձրալին նորից բացատրելն է՝ ով ես, ինչով ես զբաղվում, ինչ ոճ ես սիրում։"),
+B("8-15 վ","Քայլ 1. ChatGPT","Screen record. Prompt-ը ChatGPT-ում","ChatGPT-ին գրում եմ՝ գրիր ամեն ինչ, ինչ հիշում ես իմ մասին, մեկ ցուցակով։"),
+B("15-21 վ","Ստուգիր ցուցակը","Screen record. Scroll ցուցակով, մի տող ջնջում եմ","Կարդում եմ ցուցակը ու ջնջում այն, ինչ չեմ ուզում կիսել։"),
+B("21-27 վ","Քայլ 2. Claude","Screen record. Ցուցակը Claude-ի մեջ","Հետո ցուցակը տեղադրում եմ Claude-ի մեջ ու գրում՝ սա իմ մասին է, հիշիր։"),
+B("27-31 վ","Արդյունքը","Screen record. Նոր չատ, Claude-ը արդեն գիտի կոնտեքստը","Հիմա նոր չատ եմ բացում, ու Claude-ը արդեն գիտի իմ նախագծերն ու ոճը։"),
+B("31-34 վ","Քանի՞ AI ես օգտագործում","Talking head","Քանի՞ AI ես օգտագործում ամեն օր։ Գրիր comment-ում։")],
+shots:["Ստուգել, որ Claude-ի կարգավորումներում հիշողությունը միացված է","Talking head. Hook ու խնդիրը","Screen record. Prompt-ը ChatGPT-ում ու ցուցակը","Screen record. Ցուցակից մի տող ջնջելը","Screen record. Ցուցակը Claude-ի մեջ","Screen record. Նոր չատ, որտեղ Claude-ը հիշում է","Talking head. Վերջի հարցը"],
+edit:["Քայլերը նշել էկրանին՝ Քայլ 1, Քայլ 2","Անձնական տվյալները blur անել screen record-ներում","Prompt-ի տեքստը պահել էկրանին 2 վայրկյան, որ կարդան","Հայերեն ենթագրեր","Cover. «Մի սկսիր զրոյից»"],
+prompts:[
+{to:"ChatGPT",label:"Արտահանել հիշողությունը",text:"Գրիր ամեն ինչ, ինչ հիշում ես իմ մասին՝ աշխատանք, նախագծեր, գործիքներ, ոճ, նախասիրություններ, ինչպես եմ սիրում, որ պատասխանես։ Մեկ ցուցակով, կարճ կետերով։"},
+{to:"Claude",label:"Ներմուծել",text:"Սա իմ մասին է, ChatGPT-ից։ Հիշիր սա ու օգտագործիր մեր հաջորդ զրույցներում։\n\n"}],
+caption:"Մի սկսիր նոր AI-ի հետ զրոյից։\n\n1. ChatGPT-ին գրիր՝ «Գրիր ամեն ինչ, ինչ հիշում ես իմ մասին, մեկ ցուցակով»։\n2. Կարդա ցուցակը ու ջնջիր այն, ինչ չես ուզում կիսել։\n3. Տեղադրիր Claude-ի մեջ՝ «Սա իմ մասին է, հիշիր»։\n\nԱյսքանը։ Claude-ը առաջին րոպեից գիտի՝ ով ես։\n\nՔանի՞ AI ես օգտագործում ամեն օր։\nՈւղարկիր սա ընկերոջդ, որը դեռ ամեն չատում իրեն նորից է ներկայացնում։"},
+
+{id:"prompt-image",title:"Claude-ը գրում է prompt-ը, ChatGPT-ն նկարում է",pillar:"AI դիզայներների համար",goal:"Reach",len:"30-34 վ",
+hooks:["Նույն գաղափարը, երկու նկար։ Տարբերությունը մեկ prompt-ի մեջ է։","Եթե ChatGPT-ի նկարները սովորական են ստացվում, խնդիրը prompt-ն է։","Ձախը ես եմ գրել, աջը՝ Claude-ը։"],
+beats:[
+B("0-2 վ","Ո՞րն է ավելի լավը","Before/after split screen, երկու նկար կողք կողքի","Նույն գաղափարը, երկու նկար։ Տարբերությունը մեկ prompt-ի մեջ է։"),
+B("2-8 վ","Կարճ prompt","Screen record. ChatGPT-ում մեկ նախադասություն","Երբ ChatGPT-ին մեկ նախադասություն ես գրում, ստանում ես սովորական նկար։"),
+B("8-16 վ","Claude-ը գրում է prompt-ը","Screen record. Claude-ը գրում է մանրամասն prompt","Ես նախ գաղափարը տալիս եմ Claude-ին։ Նա գրում է մանրամասն prompt՝ լույս, կոմպոզիցիա, ոճ, գույներ։"),
+B("16-23 վ","ChatGPT-ն նկարում է","Screen record. Prompt-ը ChatGPT-ում, նկարը բեռնվում է","Այդ prompt-ը տեղադրում եմ ChatGPT-ի մեջ։"),
+B("23-30 վ","Before / After","Slider. ձախից աջ բացվում է նոր նկարը","Ահա տարբերությունը։ Գաղափարը նույնն է, արդյունքը՝ ոչ։"),
+B("30-34 վ","Ձա՞խը, թե՞ աջը","Talking head","Ո՞րն է ավելի լավը՝ ձախը, թե աջը։ Գրիր comment-ում։")],
+shots:["Before նկար. կարճ prompt ChatGPT-ում","Screen record. Claude-ը գրում է մանրամասն prompt-ը","Screen record. ChatGPT-ն նկարում է նոր prompt-ով","After նկարը մեծ չափսով","Talking head. Վերջի հարցը"],
+edit:["Before/after slider անցում 23-րդ վայրկյանին","Prompt-ի կարևոր բառերը ընդգծել մեկ առ մեկ","Երաժշտության շեշտը after նկարի բացվելու պահին","Հայերեն ենթագրեր","Cover. երկու նկար կողք կողքի, «Ո՞րն է»"],
+prompts:[
+{to:"ChatGPT",label:"Կարճ prompt, before",text:"Նկարիր դիզայների աշխատասեղան։"},
+{to:"Claude",label:"Մանրամասն prompt",text:"Գրիր շատ մանրամասն prompt ChatGPT-ի համար, որ նկարի այս գաղափարը։ Նշիր լույսը, կոմպոզիցիան, տեսանկյունը, ոճը, գույները ու ինչից խուսափել։ Prompt-ը գրիր անգլերեն։\n\nԳաղափարը՝ դիզայների աշխատասեղան"}],
+caption:"Եթե ChatGPT-ի նկարները սովորական են ստացվում, խնդիրը prompt-ն է։\n\nԳաղափարը նախ տալիս եմ Claude-ին, նա գրում է մանրամասն prompt՝ լույս, կոմպոզիցիա, ոճ, գույներ։ Հետո այդ prompt-ով ChatGPT-ն նկարում է։\n\nՁախը մեկ նախադասությամբ է, աջը՝ Claude-ի prompt-ով։\n\nPrompt-ը Claude-ի համար.\n«Գրիր շատ մանրամասն prompt ChatGPT-ի համար, որ նկարի այս գաղափարը։ Նշիր լույսը, կոմպոզիցիան, ոճը ու գույները։»\n\nՈ՞րն է ավելի լավը՝ ձախը, թե աջը։\nSave արա, որ հաջորդ նկարից առաջ prompt-ը ձեռքի տակ լինի։"},
+
+{id:"doc-app",title:"App առանց կոդի: փաստաթղթի թարգմանիչ",pillar:"Դիզայն ու բիզնես",goal:"Share-եր ու հարցումներ",len:"34-38 վ",
+hooks:["Ես կոդ չեմ գրել։ Claude-ը սարքեց app, որը պարզ հայերենով բացատրում է ցանկացած թուղթ։","Ուղարկիր սա ծնողներիդ։","Կոմունալ հաշիվ, անալիզ, պետական նամակ։ Հիմա դրանք հասկանալի են։"],
+beats:[
+B("0-2 վ","Կոդ չեմ գրել","Screen record. App-ի demo, թուղթը վերբեռնվում է","Ես կոդ չեմ գրել։ Claude-ը սարքեց app, որը պարզ հայերենով բացատրում է ցանկացած թուղթ։"),
+B("2-8 վ","Ի՞նչ է գրված այստեղ","B-roll. Ձեռքում կոմունալ հաշիվ կամ նամակ","Կոմունալ հաշիվ, անալիզի պատասխան, պետական նամակ։ Շատերը չեն հասկանում՝ ինչ է գրված ու ինչ անել։"),
+B("8-15 վ","Մեկ prompt Claude-ին","Screen record. Prompt-ը Claude-ում","Claude-ին նկարագրեցի, թե ինչ պետք է անի app-ը, ու նա այն սարքեց։"),
+B("15-24 վ","Նկարիր, վերբեռնիր, հասկացիր","Screen record. Demo, բացատրությունը հայտնվում է","Նկարում ես թուղթը, վերբեռնում ես, ու ստանում ես բացատրություն՝ ինչ է գրված, ինչ անել, ինչին ուշադրություն դարձնել։"),
+B("24-30 վ","Link-ով, բոլորի համար","Screen record. Link-ը ուղարկվում է հեռախոսով","App-ը link-ով է։ Կարող ես ուղարկել ծնողներիդ։"),
+B("30-34 վ","Չի փոխարինում մասնագետին","Talking head, փոքր տեքստ էկրանին","Միայն հիշիր՝ սա բացատրում է, բայց չի փոխարինում բժշկին կամ իրավաբանին։"),
+B("34-38 վ","Ո՞ւմ կուղարկեիր","Talking head","Ո՞ւմ կուղարկեիր այս app-ը։ Գրիր comment-ում։")],
+shots:["Նախ սարքել app-ը Claude-ով ու փորձել 2-3 թղթով","Screen record. App-ի demo, վերբեռնում ու բացատրություն","B-roll. Թուղթը ձեռքում, առանց անձնական տվյալների","Screen record. Prompt-ը Claude-ում","Screen record. Link-ի ուղարկումը","Talking head. Զգուշացում ու հարց"],
+edit:["Թղթի անձնական տվյալները blur անել","Demo-ն արագացնել 1.5x սպասելու մասերում","«Չի փոխարինում բժշկին» տեքստը էկրանին","Հայերեն ենթագրեր","Cover. «Ուղարկիր ծնողներիդ»"],
+prompts:[
+{to:"Claude",label:"Սարքել app-ը",text:"Սարքիր app, որտեղ մարդը վերբեռնում է փաստաթղթի նկար (կոմունալ հաշիվ, անալիզ, պայմանագիր, պետական նամակ), իսկ AI-ը պարզ հայերենով բացատրում է՝ ինչ է գրված, ինչ պետք է անի, ու ինչին ուշադրություն դարձնի։ Ներքևում թող գրված լինի, որ սա չի փոխարինում բժշկին կամ իրավաբանին։ Դիզայնը պարզ, մեծ տառերով, տարեց մարդկանց համար հարմար։"}],
+caption:"Ես կոդ չեմ գրել։\n\nClaude-ին նկարագրեցի, թե ինչ պետք է անի app-ը, ու նա այն սարքեց։ Նկարում ես թուղթը, վերբեռնում, ու ստանում ես բացատրություն պարզ հայերենով՝ ինչ է գրված, ինչ անել, ինչին ուշադիր լինել։\n\nՍա բացատրում է, բայց չի փոխարինում բժշկին կամ իրավաբանին։\n\nՈ՞ւմ կուղարկեիր այս app-ը։\nՈւղարկիր սա մեկին, ով ամեն ամիս զանգում է ու հարցնում՝ «էս ի՞նչ թուղթ ա»։"}
+];
+const DEF={queue:["ai-workflow","ai-court"],stage:{"ai-workflow":1,"ai-court":1,"memory-move":1,"prompt-image":1,"doc-app":0},done:{},notes:{},hook:{},custom:[]};
+const LS="dee-reel-hub-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tx=s=>esc(s).replace(/([A-Za-z0-9/]+-[\u0530-\u058F]+)/g,'<span class="nw">$1</span>');
+const obj=o=>o&&typeof o==="object"&&!Array.isArray(o)?JSON.parse(JSON.stringify(o)):{};
+const strs=(a,n,m)=>Array.isArray(a)?a.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,m||400)).slice(0,n||12):[];
+const ICON={
+star:f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+up:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+down:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+x:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+back:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+
+function cleanReel(r){
+  if(!r||typeof r!=="object"||typeof r.id!=="string"||!/^c[a-z0-9]{3,20}$/.test(r.id))return null;
+  const beats=Array.isArray(r.beats)?r.beats.filter(Array.isArray).map(a=>[0,1,2,3].map(i=>String(a[i]??"").slice(0,400))).slice(0,10):[];
+  const prompts=Array.isArray(r.prompts)?r.prompts.filter(p=>p&&typeof p.text==="string").map(p=>({to:p.to==="ChatGPT"?"ChatGPT":"Claude",label:String(p.label??"Prompt").slice(0,60),text:p.text.slice(0,2000)})).slice(0,4):[];
+  return {id:r.id,custom:true,title:String(r.title??"Նոր reel").slice(0,140),note:String(r.note??"").slice(0,400),pillar:String(r.pillar??"Նոր գաղափար").slice(0,60),goal:String(r.goal??"").slice(0,60),len:String(r.len??"").slice(0,20),hooks:strs(r.hooks,3),beats,shots:strs(r.shots,10),edit:strs(r.edit,10),prompts,caption:String(r.caption??"").slice(0,3000)};
+}
+function norm(v){
+  v=v&&typeof v==="object"?v:{};
+  return {queue:Array.isArray(v.queue)?v.queue.filter(x=>typeof x==="string"):[],stage:obj(v.stage),done:obj(v.done),notes:obj(v.notes),hook:obj(v.hook),custom:Array.isArray(v.custom)?v.custom.map(cleanReel).filter(Boolean):[]};
+}
+let S=norm(DEF);
+try{const raw=localStorage.getItem(LS);if(raw)S=norm(JSON.parse(raw));}catch(e){}
+
+const all=()=>REELS.concat(S.custom);
+const byId=id=>all().find(r=>r.id===id);
+const stageOf=r=>{const n=Number(S.stage[r.id]);return n>=0&&n<=4?n:(r.beats.length?1:0)};
+const items=r=>[...r.shots.map((t,i)=>({k:"s"+i,t})),...r.edit.map((t,i)=>({k:"e"+i,t}))];
+const doneOf=r=>S.done[r.id]||{};
+const prog=r=>{const it=items(r);if(!it.length)return 0;const d=doneOf(r);return it.filter(x=>d[x.k]).length/it.length};
+const nextStep=r=>{if(!r.beats.length)return "Գրել սցենարը";const d=doneOf(r);const it=items(r).find(x=>!d[x.k]);if(it)return it.t;return stageOf(r)<4?"Նշել որպես հրապարակված":"Հրապարակված է"};
+const hookOf=r=>r.hooks[Number(S.hook[r.id])||0]||r.hooks[0]||r.note||"Սցենարը դեռ գրված չէ";
+const chip=r=>{const s=stageOf(r);return `<span class="chip st${s}">${esc(STAGES[s])}</span>`};
+const barH=r=>{const p=Math.round(prog(r)*100);return `<span class="bar" role="img" aria-label="Պատրաստ է ${p}%"><i style="width:${p}%"></i></span><span class="pc">${p}%</span>`};
+
+/* saving */
+let ref=null,dirty=false,saving=false,tmr=null,retried=false;
+const st=t=>{$("#saveSt").textContent=t};
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
+  if(!ref){st("Պահված է այս բրաուզերում");return}
+  dirty=true;st("Պահվում է…");clearTimeout(tmr);tmr=setTimeout(flush,700);
+}
+async function flush(){
+  if(saving||!dirty||!ref)return;
+  saving=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));retried=false;st(dirty?"Պահվում է…":"Պահված է");}
+  catch(e){
+    const c=e&&e.code;
+    if(c==="unavailable"&&!retried){retried=true;dirty=true;setTimeout(flush,1200+Math.random()*1200);st("Չհաջողվեց պահել, փորձում եմ նորից");}
+    else if(c==="invalid_argument"||c==="not_granted"||c==="revoked"){ref=null;st("Պահված է միայն այս բրաուզերում");}
+    else if(c==="quota_exceeded"){st("Տեղը լցված է, ջնջիր հին reel-երից մեկը");}
+    else{st("Չհաջողվեց պահել, փոփոխությունը մնաց այս բրաուզերում");}
+  }
+  saving=false;
+  if(dirty)flush();
+}
+
+/* hub */
+let filter=-1,query="";
+function renderQueue(){
+  S.queue=S.queue.filter(id=>byId(id));
+  const q=$("#queue");
+  q.classList.toggle("many",S.queue.length>1);
+  if(!S.queue.length){q.innerHTML=`<li class="empty">Հերթը դատարկ է։ Ներքևում աստղով նշիր reel-ը, որը նկարելու ես առաջինը։</li>`;return}
+  q.innerHTML=S.queue.map((id,i)=>{const r=byId(id);const p=prog(r);return `<li class="qc">
+    <span class="rank" aria-label="Հերթում ${i+1}">${i+1}</span>
+    <div>${i===0?`<span class="now">Հիմա</span>`:""}<h3><a href="#reel-${esc(r.id)}">${tx(r.title)}</a></h3></div>
+    <p class="hk">«${tx(hookOf(r))}»</p>
+    <div class="meta">${chip(r)}${barH(r)}</div>
+    <p class="nx"><b>Հաջորդ քայլը՝</b> ${tx(nextStep(r))}</p>
+    <div class="act">
+      <a class="btn pri" href="#reel-${esc(r.id)}">${p>0?"Շարունակել":"Սկսել"}</a>
+      <button class="btn sec ico" type="button" data-act="up" data-id="${esc(r.id)}" id="up-${esc(r.id)}" aria-label="Վեր բարձրացնել" ${i===0?"disabled":""}>${ICON.up}</button>
+      <button class="btn sec ico" type="button" data-act="down" data-id="${esc(r.id)}" id="dn-${esc(r.id)}" aria-label="Ներքև իջեցնել" ${i===S.queue.length-1?"disabled":""}>${ICON.down}</button>
+      <button class="btn sec ico" type="button" data-act="star" data-id="${esc(r.id)}" aria-label="Հանել հերթից">${ICON.x}</button>
+    </div></li>`}).join("");
+}
+function renderChips(){
+  const cnt=[0,0,0,0,0];all().forEach(r=>cnt[stageOf(r)]++);
+  $("#chips").innerHTML=`<button type="button" class="fchip" data-act="filter" data-f="-1" aria-pressed="${filter===-1}">Բոլորը<span>${all().length}</span></button>`+
+    STAGES.map((s,i)=>`<button type="button" class="fchip" data-act="filter" data-f="${i}" aria-pressed="${filter===i}">${esc(s)}<span>${cnt[i]}</span></button>`).join("");
+}
+function renderGrid(){
+  const ql=query.toLowerCase();
+  const list=all().filter(r=>(filter<0||stageOf(r)===filter)&&(!ql||(r.title+" "+r.hooks.join(" ")+" "+r.note).toLowerCase().includes(ql)));
+  $("#grid").innerHTML=list.length?list.map(r=>{const qi=S.queue.indexOf(r.id);return `<article class="rc">
+    <div class="row">${chip(r)}<button type="button" class="star${qi>=0?" on":""}" data-act="star" data-id="${esc(r.id)}" id="st-${esc(r.id)}" aria-pressed="${qi>=0}">${ICON.star(qi>=0)}${qi>=0?"Հերթում՝ "+(qi+1):"Նկարել առաջինը"}</button></div>
+    <span class="pl">${esc(r.pillar)}</span>
+    <h3><a href="#reel-${esc(r.id)}">${tx(r.title)}</a></h3>
+    <p class="hk">«${tx(hookOf(r))}»</p>
+    <div class="meta">${barH(r)}</div></article>`}).join(""):`<p class="empty">Այս ֆիլտրով reel չկա։</p>`;
+}
+function renderHub(){renderQueue();renderChips();renderGrid();}
+
+/* reel view */
+const copyMap={};
+let sample=null,genBusy=false,delArm=false;
+function scriptPrompt(r){return `Գրիր Instagram reel-ի սցենար հայերենով, իմ ձայնով. առաջին դեմք, ջերմ, պարզ, առանց կլիշեների։ Տուր 3 hook, հետո սցենարը՝ վայրկյան, էկրանի տեքստ, կադր, ինչ եմ ասում։ Ավելացրու կադրերի ցուցակ, մոնտաժի քայլեր ու caption՝ հարցով comment-ի համար։\n\nԳաղափարը՝ ${r.title}${r.note?"\nՄանրամասներ՝ "+r.note:""}`}
+function fullScript(r){return `${r.title}\n\nHook՝ ${hookOf(r)}\n\n`+r.beats.map(b=>`${b[0]}\nԷկրանին՝ ${b[1]}\nԿադր՝ ${b[2]}\n${b[3]}`).join("\n\n")}
+function renderReel(r){
+  const s=stageOf(r),d=doneOf(r),qi=S.queue.indexOf(r.id),hi=Number(S.hook[r.id])||0;
+  copyMap.full=fullScript(r);copyMap.cap=r.caption;copyMap.sp=scriptPrompt(r);
+  r.prompts.forEach((p,i)=>copyMap["p"+i]=p.text);
+  const ck=(g,arr,label)=>`<div class="box"><h3>${label}</h3>${arr.length?arr.map((t,i)=>{const k=g+i,on=!!d[k];return `<label class="ck${on?" on":""}"><input type="checkbox" id="ck-${esc(r.id)}-${k}" data-act="check" data-k="${k}" ${on?"checked":""}><span>${tx(t)}</span></label>`}).join(""):`<p class="msg">Կհայտնվի սցենարի հետ։</p>`}</div>`;
+  $("#vReel").innerHTML=`
+  <section class="band"><div class="in">
+    <div class="rtop"><a class="back" href="#hub">${ICON.back}Բոլոր reel-երը</a>
+      <button type="button" class="star${qi>=0?" on":""}" data-act="star" data-id="${esc(r.id)}" id="rst" aria-pressed="${qi>=0}">${ICON.star(qi>=0)}${qi>=0?"Հերթում՝ "+(qi+1):"Նկարել առաջինը"}</button></div>
+    <div class="rmeta">${[r.pillar,r.goal,r.len].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
+    <h2 class="rh2">${tx(r.title)}</h2>
+    <div class="prow">${barH(r)}</div>
+    <p class="nx" style="max-width:640px"><b>Հաջորդ քայլը՝</b> ${tx(nextStep(r))}</p>
+    <div class="steps" role="group" aria-label="Փուլ" style="margin-top:16px">${STAGES.map((x,i)=>`<button type="button" data-act="stage" data-s="${i}" id="sg-${i}" class="${i===s?"cur":i<s?"done":""}" aria-pressed="${i===s}">${esc(x)}</button>`).join("")}</div>
+  </div></section>
+  ${r.beats.length?`
+  <section class="band qband"><div class="in">
+    <div class="sec-h"><h3>Hook</h3><span class="pc">Ընտրիր, թե որ hook-ով ես սկսում</span></div>
+    <div class="hooks" role="radiogroup" aria-label="Hook">${r.hooks.map((h,i)=>`<label class="hopt${i===hi?" sel":""}"><input type="radio" name="hook" id="hk-${i}" data-act="hook" data-i="${i}" ${i===hi?"checked":""}><span>${i===0?`<span class="rec">Խորհուրդ եմ տալիս</span><br>`:""}${tx(h)}</span></label>`).join("")}</div>
+  </div></section>
+  <section class="band"><div class="in cols">
+    <div><div class="sec-h"><h3>Սցենար</h3><button class="btn sec" type="button" data-copy="full">Պատճենել ամբողջ սցենարը</button></div>
+      <ol class="beats">${r.beats.map(b=>`<li class="beat"><span class="bt">${esc(b[0])}</span><span class="scr">${tx(b[1])}</span><span class="shot">${tx(b[2])}</span><span class="vo">${tx(b[3])}</span></li>`).join("")}</ol></div>
+    <aside class="side">${ck("s",r.shots,"Կադրեր")}${ck("e",r.edit,"Մոնտաժ")}</aside>
+  </div></section>`:`
+  <section class="band qband"><div class="in">
+    <div class="sec-h"><h3>Սցենար դեռ չկա</h3></div>
+    <button class="btn pri gen" type="button" data-act="gen" id="genBtn" ${genBusy?"disabled":""}>${genBusy?"Claude-ը գրում է…":"Գրել սցենարը Claude-ով"}</button>
+    <p class="msg" id="genMsg" aria-live="polite"></p>
+    <div class="pcard" style="margin-top:16px"><div class="row"><span class="to cl">Claude</span><button class="btn sec" type="button" data-copy="sp">Պատճենել</button></div>
+      <p class="msg" style="margin:0 0 8px">Կամ պատճենիր այս prompt-ը ու տեղադրիր Claude-ի չատում։</p><p class="ptxt">${esc(copyMap.sp)}</p></div>
+  </div></section>`}
+  ${r.prompts.length||r.caption?`<section class="band"><div class="in cols2">
+    <div><div class="sec-h"><h3>Prompt-ներ</h3></div><div class="pr">${r.prompts.map((p,i)=>`<div class="pcard"><div class="row"><span class="to ${p.to==="ChatGPT"?"gpt":"cl"}">${esc(p.to)} · ${esc(p.label)}</span><button class="btn sec" type="button" data-copy="p${i}">Պատճենել</button></div><p class="ptxt">${esc(p.text)}</p></div>`).join("")||`<p class="msg">Prompt-ներ դեռ չկան։</p>`}</div></div>
+    <div><div class="sec-h"><h3>Caption</h3>${r.caption?`<button class="btn sec" type="button" data-copy="cap">Պատճենել</button>`:""}</div>${r.caption?`<p class="cap">${esc(r.caption)}</p>`:`<p class="msg">Caption դեռ չկա։</p>`}</div>
+  </div></section>`:""}
+  <section class="band" style="padding-top:0"><div class="in">
+    <label for="notes" style="font-size:18px;font-weight:800">Նշումներ</label>
+    <textarea id="notes" class="fld" rows="4" maxlength="3000" placeholder="Մտքեր նկարահանման համար, երաժշտություն, link-եր…">${esc(S.notes[r.id]||"")}</textarea>
+    ${r.custom?`<button type="button" class="del" data-act="del" id="delBtn">${delArm?"Սեղմիր նորից՝ ջնջելու համար":"Ջնջել այս reel-ը"}</button>`:""}
+  </div></section>`;
+}
+
+/* routing */
+let cur=null;
+function route(){
+  const h=location.hash.slice(1);
+  const r=h.startsWith("reel-")?byId(h.slice(5)):null;
+  cur=r;delArm=false;
+  $("#vHub").classList.toggle("hide",!!r);
+  $("#vReel").classList.toggle("hide",!r);
+  if(r)renderReel(r);else renderHub();
+  window.scrollTo(0,0);
+}
+function refresh(focusId){
+  if(cur)renderReel(cur);else renderHub();
+  if(focusId){const el=document.getElementById(focusId);if(el)el.focus({preventScroll:true});}
+}
+addEventListener("hashchange",route);
+
+/* actions */
+const toastEl=$("#toast");let tt=null;
+function toast(t){toastEl.textContent=t;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("show"),1800)}
+async function copy(key){
+  const text=copyMap[key]||"";
+  try{await navigator.clipboard.writeText(text);toast("Պատճենված է");}
+  catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}ta.remove();toast(ok?"Պատճենված է":"Չստացվեց, պատճենիր ձեռքով");}
+}
+function toggleStar(id){const i=S.queue.indexOf(id);if(i>=0)S.queue.splice(i,1);else S.queue.push(id);save();}
+async function generate(r){
+  if(!sample||genBusy)return;
+  genBusy=true;refresh();
+  const p=`You write Instagram reel scripts in Eastern Armenian for Diana (@dee_uxuidesign), a senior product designer working in AI, fintech, SaaS and Web3. Audience: designers and founders. Voice: first person, warm, human, simple, lightly funny, specific. Rules: no em-dashes; never use the words "անկեղծ", "իրականում", "իսկապես"; no clichés or motivational slogans; no emoji; never invent numbers, clients, prices or results; never frame Diana as having made mistakes.
+Reel idea: ${r.title}
+Notes: ${r.note||"none"}
+Return only JSON of this shape: {"pillar":"short Armenian topic label","goal":"short Armenian goal, e.g. Reach or Վստահություն","len":"30-40 վ","hooks":["3 hook options, strongest first"],"beats":[{"t":"0-2 վ","screen":"on-screen text, max 6 words","shot":"what is filmed","vo":"what Diana says"}],"shots":["shot checklist items"],"edit":["editing steps"],"caption":"Instagram caption ending with a comment question and a save line","prompts":[{"to":"ChatGPT or Claude","label":"2-3 words","text":"ready-to-use prompt in Armenian"}]}
+Use 5 to 8 beats: the first is the hook (0-2 վ), the last asks a comment question. 4 to 7 shots, 4 to 7 edit steps, 1 to 3 prompts.`;
+  let msg="";
+  try{
+    const v=await sample.json(p,{modelTier:"default"});
+    const beats=(Array.isArray(v&&v.beats)?v.beats:[]).map(b=>Array.isArray(b)?b:[b&&b.t,b&&b.screen,b&&b.shot,b&&b.vo]);
+    const next=cleanReel({...r,pillar:v.pillar||r.pillar,goal:v.goal,len:v.len,hooks:v.hooks,beats,shots:v.shots,edit:v.edit,caption:v.caption,prompts:v.prompts});
+    if(!next||!next.beats.length)throw {code:"empty"};
+    const i=S.custom.findIndex(x=>x.id===r.id);
+    if(i>=0){S.custom[i]=next;if(stageOf(next)<1)S.stage[r.id]=1;save();if(cur&&cur.id===r.id)cur=next;}
+  }catch(e){
+    if(e&&e.code==="not_granted"){document.body.classList.remove("has-ai");msg="Claude-ը այստեղ հասանելի չէ։ Պատճենիր prompt-ը ու տեղադրիր Claude-ի չատում։";}
+    else if(e&&e.code==="rate_limited")msg="Շատ հարցումներ եղան, փորձիր մի քանի րոպեից։";
+    else msg="Չստացվեց գրել սցենարը։ Փորձիր նորից կամ պատճենիր prompt-ը։";
+  }
+  genBusy=false;refresh();
+  if(msg){const m=$("#genMsg");if(m)m.textContent=msg;}
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-copy]");if(c){copy(c.dataset.copy);return}
+  const t=e.target.closest("[data-act]");if(!t)return;
+  const a=t.dataset.act,id=t.dataset.id;
+  if(a==="star"){toggleStar(id);refresh(t.id);}
+  else if(a==="up"||a==="down"){const i=S.queue.indexOf(id),j=a==="up"?i-1:i+1;if(i<0||j<0||j>=S.queue.length)return;[S.queue[i],S.queue[j]]=[S.queue[j],S.queue[i]];save();refresh((a==="up"?"up-":"dn-")+id);}
+  else if(a==="filter"){filter=Number(t.dataset.f);renderChips();renderGrid();}
+  else if(a==="stage"&&cur){S.stage[cur.id]=Number(t.dataset.s);save();refresh(t.id);}
+  else if(a==="gen"&&cur){generate(cur);}
+  else if(a==="del"&&cur){if(!delArm){delArm=true;refresh("delBtn");return}const id2=cur.id;S.custom=S.custom.filter(x=>x.id!==id2);S.queue=S.queue.filter(x=>x!==id2);delete S.stage[id2];delete S.done[id2];delete S.notes[id2];delete S.hook[id2];save();location.hash="hub";}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;if(!cur)return;
+  if(t.dataset.act==="check"){const d={...doneOf(cur)};const k=t.dataset.k;if(t.checked)d[k]=true;else delete d[k];S.done[cur.id]=d;
+    const s=stageOf(cur);if(t.checked&&k[0]==="s"&&s<2)S.stage[cur.id]=2;if(t.checked&&k[0]==="e"&&s<3)S.stage[cur.id]=3;
+    save();refresh(t.id);}
+  else if(t.dataset.act==="hook"){S.hook[cur.id]=Number(t.dataset.i);save();refresh(t.id);}
+});
+let nt=null;
+document.addEventListener("input",e=>{
+  if(e.target.id==="notes"&&cur){S.notes[cur.id]=e.target.value;clearTimeout(nt);nt=setTimeout(save,500);}
+  else if(e.target.id==="search"){query=e.target.value.trim();renderGrid();}
+});
+$("#addForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const title=$("#nTitle").value.trim();if(!title)return;
+  const r=cleanReel({id:"c"+Date.now().toString(36),title,note:$("#nNote").value.trim(),hooks:[],beats:[],shots:[],edit:[],prompts:[],caption:""});
+  S.custom.push(r);S.stage[r.id]=0;save();
+  $("#nTitle").value="";$("#nNote").value="";
+  location.hash="reel-"+r.id;
+});
+
+/* theme */
+const root=document.documentElement,orig=root.getAttribute("data-theme");
+function applyTheme(t){
+  if(t==="light"||t==="dark")root.setAttribute("data-theme",t);
+  else if(t==="system")root.removeAttribute("data-theme");
+  else if(orig)root.setAttribute("data-theme",orig);
+  document.querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-checked",String((t||"system")===b.dataset.th)));
+}
+let th=null;try{th=localStorage.getItem("dee-hub-theme")}catch(e){}
+applyTheme(th);
+document.querySelectorAll("[data-th]").forEach(b=>b.addEventListener("click",()=>{applyTheme(b.dataset.th);try{localStorage.setItem("dee-hub-theme",b.dataset.th)}catch(e){}}));
+
+route();
+
+/* capabilities */
+(async()=>{
+  const use=window.claude&&window.claude.use;
+  if(!use)return;
+  window.claude.use("sample").then(s=>{if(s){sample=s;document.body.classList.add("has-ai");}}).catch(()=>{});
+  let db=null;try{db=await window.claude.use("db")}catch(e){}
+  if(!db)return;
+  const r=db.doc("hub/state");
+  st("Բեռնվում է…");
+  const lt=setTimeout(()=>st("Տվյալները դեռ չեն բեռնվել, աշխատում ես այս բրաուզերի պատճենով"),10000);
+  try{
+    const snap=await r.get();clearTimeout(lt);ref=r;
+    if(snap.exists&&!dirty){S=norm(snap.data());try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}const y=scrollY;route();scrollTo(0,y);}
+    st("Պահված է");
+  }catch(e){clearTimeout(lt);st("Պահված է այս բրաուզերում");}
+})();
+}
+</script>
+</body>
+</html>
