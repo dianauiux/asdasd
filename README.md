@@ -38,3 +38,14 @@ content/
 - Pixel Academy: teacher first, max 5 slides, 5 to 8 word Armenian titles, "Օնլայն" only, no blue, platform not live yet.
 - Dee Design: no em-dashes, no filler words, no credential flex, every post has a comment question and save line.
 - Cross-promotion only when the topic naturally overlaps.
+
+## Brickworld site
+
+`brickworld/` is a static site with a 3D toy-brick island as its hero. No build step; serve the folder:
+
+```
+cd brickworld && python3 -m http.server 8000
+```
+
+- `js/figures.js`: settings, `FIGURES`, `SITES`. `js/brickworld.js`: the 3D world. `js/main.js`: cards, dock, theme.
+- `css/tokens.css` holds colours, type and spacing. Three.js 0.170.0 is vendored in `vendor/three/`.

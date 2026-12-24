@@ -1,0 +1,50 @@
+/* =====================================================================
+   Brickworld design tokens
+   Look is set on <html data-look="light|dark"> by js/main.js.
+   ===================================================================== */
+:root{
+  color-scheme:light;
+
+  /* Brick colours (match C in js/figures.js) */
+  --brick-red:#e0362c;--brick-orange:#ff8a1f;--brick-yellow:#ffd21f;--brick-green:#2fa84f;
+  --brick-blue:#1f74d1;--brick-sky:#7cc8f0;--brick-purple:#7b4fc4;--brick-ink:#0b2545;
+
+  /* Hero sky */
+  --sky-1:#38b3f5;--sky-2:#bdeaff;
+
+  /* Semantic colours */
+  --ink:#0b2545;
+  --bg:#fff8e8;--bg-alt:#ffefc4;
+  --panel:#ffffff;--panel-ink:#0b2545;
+  --text:#0b2545;--text-muted:#44556f;
+  --border:#0b254522;
+  --accent:#ffd21f;--accent-ink:#231a00;
+  --link:#1257a8;
+
+  /* Type */
+  --display:"Titan One","Arial Rounded MT Bold","Arial Black",sans-serif;
+  --body:Figtree,system-ui,sans-serif;
+  --text-sm:.875rem;--text-base:1rem;--text-lg:1.125rem;--text-xl:1.375rem;
+  --text-2xl:clamp(1.75rem,3.4vw,2.75rem);
+  --text-hero:clamp(2.75rem,7.4vw,5.75rem);
+
+  /* Space: 4px grid */
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-6:1.5rem;
+  --space-8:2rem;--space-12:3rem;--space-16:4rem;--space-24:6rem;
+  --gutter:clamp(16px,3vw,36px);
+
+  /* Shape */
+  --radius:10px;--radius-lg:16px;
+  --press:0 4px 0 #0003;--press-down:0 2px 0 #0003;
+  --container:1180px;
+}
+:root[data-look=dark]{
+  color-scheme:dark;
+  --sky-1:#0c0b2e;--sky-2:#3a2f86;
+  --ink:#fff;
+  --bg:#0c0b2e;--bg-alt:#14124a;
+  --panel:#1d1a52;--panel-ink:#fff;
+  --text:#fff;--text-muted:#c3c2e6;
+  --border:#ffffff26;
+  --link:#ffd21f;
+}

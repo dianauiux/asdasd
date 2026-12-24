@@ -1,0 +1,55 @@
+/* =====================================================================
+   Brickworld site: base, layout, components below the hero
+   Needs tokens.css.
+   ===================================================================== */
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 var(--text-base)/1.55 var(--body);color:var(--text);background:var(--bg)}
+button{font:700 15px/1 var(--body);cursor:pointer;border:0;min-height:44px}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:var(--space-4);top:-80px;z-index:10;padding:var(--space-3) var(--space-4);border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);font-weight:700}
+.skip:focus{top:var(--space-4)}
+
+/* ---------- Layout ---------- */
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.section{padding:var(--space-24) 0}
+.section--alt{background:var(--bg-alt)}
+.section__head{max-width:40rem;margin-bottom:var(--space-12)}
+.section__head h2{margin:0 0 var(--space-3);font:400 var(--text-2xl)/1.1 var(--display);letter-spacing:.01em}
+.section__head p{margin:0;font-size:var(--text-lg);color:var(--text-muted)}
+.grid{display:grid;gap:var(--space-8) var(--space-6);grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));list-style:none;margin:0;padding:0}
+.grid--3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+
+/* ---------- Brick card: studs on top, coloured by --c ---------- */
+.brick{--c:var(--brick-red);position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);background:var(--panel);color:var(--panel-ink);border-radius:var(--radius-lg);border-top:10px solid var(--c);box-shadow:0 6px 0 var(--border)}
+.brick::before{content:"";position:absolute;left:14px;right:14px;top:-18px;height:8px;background:linear-gradient(90deg,var(--c) 0 20px,transparent 20px) 0 0/32px 100% repeat-x;border-radius:3px 3px 0 0}
+.brick h3{margin:0;font:400 var(--text-xl)/1.15 var(--display);letter-spacing:.01em}
+.brick p{margin:0;color:var(--text-muted)}
+.brick__meta{font-size:var(--text-sm);font-weight:700;color:var(--text-muted)}
+.brick .btn{margin-top:auto;align-self:flex-start}
+.brick__num{font:400 2.5rem/1 var(--display);color:var(--c)}
+
+/* ---------- Button ---------- */
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-4);border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);font:700 15px/1 var(--body);text-decoration:none;box-shadow:var(--press);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:var(--press-down)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:var(--space-3);max-width:46rem}
+.faq details{background:var(--panel);color:var(--panel-ink);border-radius:var(--radius);box-shadow:0 4px 0 var(--border)}
+.faq summary{cursor:pointer;padding:var(--space-4) var(--space-6);font-weight:700;font-size:var(--text-lg);min-height:44px}
+.faq details p{margin:0;padding:0 var(--space-6) var(--space-6);color:var(--text-muted)}
+
+/* ---------- Footer ---------- */
+.footer{padding:var(--space-12) 0;background:var(--brick-ink);color:#fff}
+:root[data-look=dark] .footer{background:#07061f}
+.footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-6)}
+.footer nav{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6)}
+.footer a{color:#fff;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.footer small{flex-basis:100%;color:#c9d4e6;font-size:var(--text-sm)}
+
+@media(max-width:640px){.section{padding:var(--space-16) 0}.section__head{margin-bottom:var(--space-8)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
