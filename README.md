@@ -49,3 +49,10 @@ cd brickworld && python3 -m http.server 8000
 
 - `js/figures.js`: settings, `FIGURES`, `SITES`. `js/brickworld.js`: the 3D world. `js/main.js`: cards, dock, theme.
 - `css/tokens.css` holds colours, type and spacing. Three.js 0.170.0 is vendored in `vendor/three/`.
+
+## Cubekit site
+
+`cubekit/` is a static landing page for a set of voxel icons, drawn live with Three.js. Serve it the same way as `brickworld/`.
+
+- `js/models.js`: every icon as a grid of cubes. `js/voxels.js`: renderer (stills and the live hero). `js/main.js`: theme, cards, hero layout.
+- `css/tokens.css` holds colours, type and spacing for light and dark.

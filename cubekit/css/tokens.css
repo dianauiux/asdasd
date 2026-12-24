@@ -1,0 +1,36 @@
+/* =====================================================================
+   Cubekit design tokens. Theme is set on <html data-theme="light|dark">.
+   ===================================================================== */
+:root{
+  color-scheme:light;
+  --bg:#f4f4f1;--bg-raised:#ffffff;--bg-sunk:#ebebe7;
+  --text:#101114;--text-muted:#555a63;
+  --border:#1011141f;
+  --btn:#101114;--btn-text:#ffffff;
+  --focus:#1f7be0;
+  --tint-mix:38%;
+  --sky-1:#4fb4f7;--sky-2:#c9ecff;
+
+  --display:"Plus Jakarta Sans",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --hand:Caveat,"Segoe Print",cursive;
+  --text-xs:.75rem;--text-sm:.875rem;--text-base:1rem;--text-lg:1.125rem;
+  --text-xl:1.5rem;--text-2xl:clamp(2rem,4vw,2.75rem);--text-hero:clamp(2.75rem,6.6vw,5rem);
+
+  /* 4px grid */
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-6:1.5rem;
+  --space-8:2rem;--space-12:3rem;--space-16:4rem;--space-24:6rem;
+  --gutter:clamp(20px,4vw,48px);
+  --container:1240px;
+  --radius:8px;--radius-lg:20px;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#101116;--bg-raised:#1a1c23;--bg-sunk:#16171d;
+  --text:#f4f4f1;--text-muted:#a9aebb;
+  --border:#ffffff24;
+  --btn:#f4f4f1;--btn-text:#101114;
+  --focus:#7cc8f5;
+  --tint-mix:20%;
+  --sky-1:#141a4a;--sky-2:#3a3f8f;
+}

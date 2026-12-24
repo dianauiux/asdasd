@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cubekit: 3D icons made of tiny cubes</title>
+<meta name="claude:search" content="Cubekit is a landing page for a set of voxel icons: 3D items built from small cubes. A rainbow, a smiley, a retro TV, a gear and a cursor float in the hero, lean towards the pointer and spin when clicked. Below are feature notes, six category cards and a voxel landscape banner. Clean light layout with a dark mode. A blocky pixel-art 3D icon library site.">
+<meta name="description" content="Cubekit is a set of 3D icons built from tiny cubes and drawn live in the browser.">
+<script>
+/* Set the theme before first paint, so the page doesn't flash. */
+(function(){var m='system';try{m=localStorage.getItem('cubekit-theme')||m}catch(e){}
+document.documentElement.dataset.theme=m!=='system'?m:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#icons">Skip to the icons</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 3l9.5 5.5v11L14 25l-9.5-5.5v-11zM4.5 8.5L14 14l9.5-5.5M14 14v11"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="container">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#i-cube"/></svg>Cubekit</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#icons">Icons</a>
+      <a href="#features">Features</a>
+      <a href="#world">Worlds</a>
+    </nav>
+    <div class="theme" role="radiogroup" aria-label="Theme">
+      <button role="radio" data-mode="light" aria-checked="false">Light</button>
+      <button role="radio" data-mode="dark" aria-checked="false">Dark</button>
+      <button role="radio" data-mode="system" aria-checked="true">System</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero__copy">
+        <p class="eyebrow">Tiny cubes.<br>Loud ideas.</p>
+        <h1 id="hero-title">3D icons, one cube at a time</h1>
+        <p class="hero__lead">Every icon here is a small grid of cubes, drawn live in your browser. Hover one to wake it up. Click it and it spins.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#icons">Browse icons <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="btn btn--ghost" id="spin" hidden>Spin them all</button>
+        </div>
+        <ul class="stats">
+          <li><b id="stat-models">15</b><span>Models</span></li>
+          <li><b id="stat-cubes">0</b><span>Cubes</span></li>
+          <li><b>0</b><span>Image files</span></li>
+        </ul>
+      </div>
+      <div class="hero__stage">
+        <canvas id="stage" aria-hidden="true"></canvas>
+        <p class="fail" id="fail" hidden>This browser can't draw the 3D icons. Turn on WebGL, or try another browser.</p>
+      </div>
+      <p class="note note--a">Stack it,<br>tilt it,<br>ship it
+        <svg aria-hidden="true" viewBox="0 0 34 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c14 4 18 18 9 34M9 30l8 8 6-10"/></svg></p>
+      <p class="note note--b">Draw<br>Stack<br>Spin<br>Repeat</p>
+    </div>
+  </section>
+
+  <section class="features" id="features" aria-label="Features">
+    <div class="container">
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-cube"/></svg><div><h3>Built from cubes</h3><p>One shape, repeated. That's the whole style.</p></div></li>
+        <li><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M16 3L6 16h7l-1 9 10-13h-7z"/></svg><div><h3>Drawn in code</h3><p>No image or model files to load.</p></div></li>
+        <li><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 4l10 5-10 5L4 9zM4 14l10 5 10-5M4 19l10 5 10-5"/></svg><div><h3>Easy to add to</h3><p>A new icon is a few lines in one file.</p></div></li>
+        <li><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 24S4 18 4 10.5A5.5 5.5 0 0114 7.6a5.5 5.5 0 0110 2.9C24 18 14 24 14 24z"/></svg><div><h3>Kind to everyone</h3><p>Light and dark looks, and calm if you ask for less motion.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="icons" aria-labelledby="icons-title">
+    <div class="container">
+      <div class="cats__head">
+        <div>
+          <p class="eyebrow">Browse the set</p>
+          <h2 class="h2" id="icons-title">Pick one and put it on stage</h2>
+        </div>
+        <a class="btn btn--ghost" href="#top">Back to the stage <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="cats" id="cats"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="world" aria-labelledby="world-title" style="padding-top:0">
+    <div class="container">
+      <div class="banner">
+        <div class="banner__art"><img id="art-land" alt="A voxel landscape: blue mountains with snow, a river, trees and clouds." width="1200" height="680"></div>
+        <div class="banner__copy">
+          <p class="eyebrow">Beyond icons</p>
+          <h2 class="h2" id="world-title">Same cubes. Whole worlds.</h2>
+          <p>The mountains on the left use the same cube as every icon above, just more of it.</p>
+          <a class="btn" href="#icons">Start with an icon <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="note">Start small,<br>stack tall</p>
+          <img class="banner__steps" id="art-steps" alt="" width="480" height="400">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#i-cube"/></svg>Cubekit</a>
+    <nav aria-label="Footer">
+      <a href="#icons">Icons</a>
+      <a href="#features">Features</a>
+      <a href="#world">Worlds</a>
+    </nav>
+    <small>A demo project. Every picture on this page is drawn in code.</small>
+  </div>
+</footer>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
